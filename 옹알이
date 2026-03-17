@@ -1,0 +1,26 @@
+    #1. pivot_Bob에 있는 값대로 분리 시켜줘야 됨 (튜플형으로 저장)
+    #2. 다음 값이 자음이면 ok 
+
+def solution(babbling):
+    answer = 0
+    vowel = ["a","e","i","o","u"]
+    Pivot_Bab = ["aya" , "ye" , "woo" , "ma"]
+    for i in babbling:
+        if i in Pivot_Bab:
+            answer +=1
+            continue
+        for j in Pivot_Bab:
+            idx = i.find(j)
+            if idx >= 0:
+                if idx == 0: #처음에 오는 경우
+                    if i[idx+len(j)] not in vowel:
+                        answer +=1
+                elif idx > 0 and idx+len(j)-1 < len(i): #사이에 오는 경우
+                    if i[idx-1] not in vowel and i[idx+len(j)] not in vowel:
+                        answer +=1
+                elif idx+len(j)-1 == len(i): #끝에 오는 경우
+                    if i[idx-1] not in vowel: 
+                        answer +=1
+                break
+            
+    return answer
